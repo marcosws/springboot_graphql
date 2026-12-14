@@ -1,0 +1,127 @@
+query GetClient($id:ID!) {
+  client(id:$id){
+    id,
+    name,
+    email
+  }
+}
+# === Variables =====
+# {
+#   "id": "3"
+# }
+
+# mutation {  # Inserir com Objeto Input
+#   saveClientObj(client:{name:"Marcos Souza" ,email:"marcosws@gmail.com"}){
+#     name,
+#     email
+#   }
+# }
+
+
+
+# {
+#   hello,
+#   soma(a:1,b:1),
+#   client(id:2){
+#     id,
+#     name,
+#     email
+#   },
+#   clients {
+#     name
+#     email
+#   }
+# }
+
+
+# {
+#   hello
+# }
+# === Return error if "hello:String!" and value is "null"
+# {
+#   "errors": [
+#     {
+#       "message": "The field at path '/hello' was declared as a non null type, but the code involved in retrieving data has wrongly returned a null value.  The graphql specification requires that the parent field be set to null, or if that is non nullable that it bubble up null to its parent and so on. The non-nullable type is 'String' within parent type 'Query'",
+#       "path": [
+#         "hello"
+#       ],
+#       "extensions": {
+#         "classification": "NullValueInNonNullableField"
+#       }
+#     }
+#   ],
+#   "data": null
+# }
+
+
+# ==== Alias ================
+# {
+#   c1: client(id:1){
+#     ...fragClient
+#   },
+#   c2: client(id:3){
+#     ...fragClient
+#   }
+# }
+
+# fragment fragClient on Client {
+#   id,name
+# }
+
+# ==== Alias ================
+# {
+#   c1: client(id:1){
+#     id,
+#     name,
+#     email
+#   },
+#   c2: client(id:3){
+#     id,
+#     name,
+#     email
+#   }
+# }
+
+# mutation {
+#   deleteClient(id: 4)
+# }
+
+# {
+#   clients{
+#     id,
+#     name,
+#     email
+#   }
+# }
+
+
+# mutation { # Atualizar
+#   saveClient(id:4, name:"Marcos W Souza" ,email:"marcosws@gmail.com"){
+#     id,
+#     name,
+#     email
+#   }
+# }
+
+# mutation {  # Inserir
+#   saveClient(name:"Marcos Souza" ,email:"marcosws@gmail.com"){
+#     id,
+#     name,
+#     email
+#   }
+# }
+
+
+# {
+#   hello,
+#   soma(a:1,b:1),
+#   client(id:2){
+#     id,
+#     name,
+#     email
+#   },
+#   clients {
+#     name
+#     email
+#   }
+# }

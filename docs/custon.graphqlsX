@@ -1,0 +1,43 @@
+# Schema customize Query Mutation
+
+schema {
+	query: QueryBasic
+	mutation: MutationEmpty
+}
+
+
+type QueryBasic {
+	
+	hello:String
+	
+	soma(a:Int, b:Int):Int
+	
+}
+
+type MutationEmpty {
+	
+}
+
+# ===========================
+
+type Client {
+	id:ID,
+	name:String
+	email:String
+}
+
+extend type QueryBasic {
+	
+	client(id:ID):Client
+	
+	clients:[Client]
+
+}
+
+extend type MutationEmpty {
+	
+	saveClient(id:ID, name:String, email:String):Client
+	
+	deleteClient(id:ID):Boolean
+	
+}

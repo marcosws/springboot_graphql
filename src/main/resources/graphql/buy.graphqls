@@ -1,0 +1,46 @@
+# buy.graphqls
+
+type Buy {
+	
+	id: ID!
+	quantity: Int!
+	status: String!
+	date:Date!
+	client: Client!
+	product: Product!
+	
+}
+
+type buyReport {
+	
+	buyId:ID!
+	client:String!
+	product:String!
+	quantity:Int!
+	
+}
+
+input BuyInput {
+	
+	id: ID
+	quantity: Int!
+	status: String!
+	clientId: ID!
+	productId: ID!
+	
+}
+
+extend type Query {
+	
+	buy(id:ID!):Buy
+	buys(page:Int = 0, size:Int = 2):[Buy]!
+	buysReport:[buyReport]
+	
+}
+
+extend type Mutation {
+	
+	saveBuy(buy:BuyInput!):Buy
+	deleteBuy(id:ID!):Boolean!
+	
+}

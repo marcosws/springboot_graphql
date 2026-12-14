@@ -1,0 +1,34 @@
+# client.graphqls
+
+type Client {
+	
+	id:ID
+	name:String
+	email:String
+	buys:[Buy]!
+	buysByQuantity(quantity:Int!):[Buy]!
+	
+}
+
+input ClientInput {
+	
+	id:ID
+	name:String!
+	email:String!
+	
+}
+
+extend type Query {
+	
+	client(id:ID):Client
+	clients:[Client]!
+	
+}
+
+extend type Mutation {
+	
+	saveClient(id:ID, name:String!, email:String!):Client!
+	saveClientObj(client:ClientInput!):Client!
+	deleteClient(id:ID!):Boolean!
+	
+}
