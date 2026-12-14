@@ -98,7 +98,12 @@
 		    <!-- <version>26.10.0</version> -->
 		</dependency>
 
-		
+
+		<dependency>
+			<groupId>com.github.marcosws</groupId>
+			<artifactId>algorithms</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
 	</dependencies>
 
 	<build>
