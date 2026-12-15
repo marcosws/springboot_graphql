@@ -28,6 +28,8 @@
 	</scm>
 	<properties>
 		<java.version>17</java.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    	<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -51,6 +53,25 @@
 		    <groupId>org.springframework.boot</groupId>
 		    <artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
+		<!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-cache -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-cache</artifactId>
+		</dependency>
+		<!-- Substituto oficial do hibernate-ehcache (versão gerenciada pelo Spring Boot) -->
+	    <dependency>
+	        <groupId>org.hibernate.orm</groupId>
+	        <artifactId>hibernate-jcache</artifactId>
+	    </dependency>
+	
+	    <!-- Provedor Ehcache 3 compatível com Jakarta EE (versão gerenciada pelo Spring Boot) -->
+	    <dependency>
+	        <groupId>org.ehcache</groupId>
+	        <artifactId>ehcache</artifactId>
+	        <classifier>jakarta</classifier>
+	    </dependency>
+		
+		
 		<!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-test -->
 		<dependency>
 		    <groupId>org.springframework.boot</groupId>
@@ -98,12 +119,6 @@
 		    <!-- <version>26.10.0</version> -->
 		</dependency>
 
-
-		<dependency>
-			<groupId>com.github.marcosws</groupId>
-			<artifactId>algorithms</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
-		</dependency>
 	</dependencies>
 
 	<build>

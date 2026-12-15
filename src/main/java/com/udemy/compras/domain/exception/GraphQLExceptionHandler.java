@@ -25,6 +25,7 @@ public class GraphQLExceptionHandler {
 	@GraphQlExceptionHandler(Exception.class)
     public GraphQLError handleGenericException(Exception ex, DataFetchingEnvironment env) {
 
+		System.err.println("\n ERRO: " + ex.getMessage() + "\n ");
 
         return GraphQLError.newError()
                 .errorType(ErrorType.INTERNAL_ERROR)

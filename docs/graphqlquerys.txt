@@ -1,10 +1,200 @@
-query GetClient($id:ID!) {
-  client(id:$id){
-    id,
-    name,
+query {
+  client(id: "1") {
+    id
+    name
     email
+    buys {
+      id
+      quantity
+      status
+      product{
+        name, price
+      }
+    }
   }
 }
+
+
+# query {
+#   client(id: "1") {
+#     id
+#     name
+#     buys {
+#       id
+#       quantity
+#       status
+#     }
+#     buysByQuantity(quantity: 10) {
+#       id
+#       quantity
+#     }
+#   }
+# }
+
+# mutation {
+#   saveBuy(buy:{quantity:101, status: "OK", clientId: 1, productId: 2}){
+#     quantity
+#     status
+#     client{
+#       id
+#       name
+#       email
+#     }
+#     product{
+#       id
+#       name
+#       price
+#     }
+#   }
+# }
+
+# query {
+#   buys {
+#     id
+#     date
+#     quantity
+#     status
+#   }
+# }
+
+
+# {
+#   buys {
+#     id,
+#     quantity,
+#     status,
+#     client {
+#       id,
+#       name
+#     },
+#     product {
+#       id,
+#       name
+#     }
+#   }
+# }
+
+
+
+# {
+#   buysReport {
+#     buyId,
+#     client,
+#     product,
+#     quantity
+#   }
+# }
+
+
+# query {
+#   client(id: "1") {
+#     id
+#     name
+#     buys {
+#       id
+#       quantity
+#       status
+#     }
+#     buysByQuantity(quantity: 10) {
+#       id
+#       quantity
+#     }
+#   }
+# }
+
+
+# {
+#   buys {
+#     id,
+#     quantity,
+#     status,
+#     client {
+#       id
+#       name
+#       email
+#       buys {
+#         id,
+#         quantity,
+#         status
+#         product {
+#           name
+#           price
+#         }
+#       }
+#     },
+#     product {
+#       id
+#       name
+#       priceRealCurrency
+#     }
+#   }
+# }
+
+
+
+
+# {
+#   buys{
+#     id
+#     quantity
+#     status
+#     client{
+#       id
+#       name
+#       email
+#     }
+#     product {
+#       id
+#       name
+#       price
+#       priceRealCurrency
+#     }
+#   }
+# }
+
+# mutation {
+#   saveBuy(buy:{quantity:10, status: "OK", clientId: 1, productId: 2}){
+#     quantity
+#     status
+#     client{
+#       id
+#       name
+#       email
+#     }
+#     product{
+#       id
+#       name
+#       price
+#     }
+#   }
+# }
+
+
+# {
+#   product(id:1) {
+#     id
+#     name
+#     price
+#   }
+# }
+
+
+# {
+#   products {
+#     id
+#     name
+#     price
+#   }
+# }
+
+
+# query GetClient($id:ID!) {
+#   client(id:$id){
+#     id,
+#     name,
+#     email
+#   }
+# }
 # === Variables =====
 # {
 #   "id": "3"

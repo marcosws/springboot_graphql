@@ -1,5 +1,5 @@
-query {
-  client(id: 1) {
+query ($id: ID!) {
+  client(id: $id) {
     id
     name
     email

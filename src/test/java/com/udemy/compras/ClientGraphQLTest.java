@@ -1,11 +1,14 @@
 package com.udemy.compras;
 
-import static org.hamcrest.CoreMatchers.any;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.graphql.test.autoconfigure.GraphQlTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.cache.CacheManager;
+import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.graphql.test.tester.GraphQlTester;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -16,10 +19,18 @@ import com.udemy.compras.graphql.ClientGraphQL;
 import com.udemy.compras.graphql.config.GraphQLScalarConfig;
 
 @GraphQlTest(controllers = ClientGraphQL.class)
-@Import(GraphQLScalarConfig.class)
+@Import({GraphQLScalarConfig.class, ClientGraphQLTest.TestCacheConfig.class})
 public class ClientGraphQLTest {
 	
-	@Autowired
+	@TestConfiguration
+    static class TestCacheConfig {
+        @Bean
+        CacheManager cacheManager() {
+            return new ConcurrentMapCacheManager();
+        }
+    }
+
+    @Autowired
     private GraphQlTester graphQlTester;
 
     @MockitoBean

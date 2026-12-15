@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.ehcache.org/v3"
+        xsi:schemaLocation="http://www.ehcache.org/v3 https://www.ehcache.org/schema/ehcache-core.xsd">
+
+    <cache-template name="default-template">
+        <expiry>
+            <ttl unit="minutes">30</ttl>
+        </expiry>
+        <heap unit="entries">1000</heap>
+    </cache-template>
+
+    <cache alias="com.udemy.compras.domain.Buy" uses-template="default-template"/>
+    <cache alias="com.udemy.compras.domain.Client" uses-template="default-template"/>
+    <cache alias="com.udemy.compras.domain.Product" uses-template="default-template"/>
+    
+    <cache alias="default-query-results-region" uses-template="default-template"/>
+	<cache alias="default-update-timestamps-region" uses-template="default-template"/>
+	
+	<cache alias="clients" uses-template="default-template"/>
+	<cache alias="clientsAll" uses-template="default-template"/>
+</config>
